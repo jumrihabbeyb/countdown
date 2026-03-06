@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Terakhir CES2</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            /* Hapus flexbox centering agar background dan posisi tidak bergeser */
+            background-image: url('bg.jpg'); /* Pastikan nama file gambar kamu benar */
+            background-size: cover;
+            background-position: top left;
+            font-family: Arial, sans-serif;
+            background-color: #3b3b3b; 
+        }
+
+        .card {
+            position: absolute;
+            top: 11px;
+            left: 9px;
+            background-color: rgb(0 255 255);
+            padding: 44px 83px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 2px solid #3f5f9e;
+        }
+
+        h1 {
+            color: #3f5f9e; 
+            font-size: 16px; /* Font judul dikecilkan drastis */
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: bold;
+        }
+
+        .countdown-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 45px; /* Jarak antar angka dirapatkan */
+        }
+
+        .number {
+            font-size: 32px; /* Ukuran angka detik/menit dikecilkan */
+            font-weight: bold;
+            line-height: 1;
+            color: #000;
+        }
+
+        .number.red {
+            color: #d80000; 
+        }
+
+        .colon {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            margin: 0 6px;
+            transform: translateY(-8px); /* Menyesuaikan tinggi titik dua dengan angka baru */
+        }
+
+        .label {
+            font-size: 10px; /* Teks "DAYS", "HOURS" dikecilkan */
+            margin-top: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>BILLING DOLPHIN CES2</h1>
+        <div class="countdown-container">
+            <div class="time-box">
+                <span class="number" id="days">0</span>
+                <span class="label">DAYS</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="time-box">
+                <span class="number" id="hours">00</span>
+                <span class="label">HOURS</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="time-box">
+                <span class="number" id="minutes">00</span>
+                <span class="label">MINUTES</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="time-box">
+                <span class="number red" id="seconds">00</span>
+                <span class="label">SECONDS</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateCountdown() {
+            const now = new Date();
+            
+            // Set target ke jam 16:30:00 (4:30 PM) hari ini
+            let target = new Date();
+            target.setHours(16, 30, 0, 0);
+
+            // Jika waktu sekarang sudah melewati 16:30 hari ini, set ke 0
+            if (now >= target) {
+                document.getElementById("days").innerText = "0";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const diff = target - now;
+
+            // Kalkulasi hari, jam, menit, detik
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            // Tampilkan ke HTML (tambah angka 0 di depan jika di bawah 10)
+            document.getElementById("days").innerText = d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+        }
+
+        // Jalankan setiap 1 detik
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); 
+    </script>
+</body>
+</html>
